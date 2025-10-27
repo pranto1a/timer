@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baul Link Push</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        button {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #countdown {
+            font-size: 20px;
+            margin-top: 10px;
+            color: rgb(255, 0, 0);
+        }
+    </style>
+</head>
+<body>
+    <h1>Baul Auto Timer Push</h1>
+    
+    <label for="timeDelay">Time-Minutes:</label>
+    <input type="number" id="timeDelay" placeholder="Delay (minutes)" min="1" required>
+    <button onclick="startTimer()">Start Timer</button>
+    
+    <div id="countdown" style="display: none;"></div>
+    
+    <h3 id="colorText">Survey World Of Money</h3>
+
+    <label for="searchInput">Baul Full Link:</label>
+    <input type="text" id="searchInput" placeholder="https://example.com" oninput="setLink()">
+    
+    <script>
+        let countdownInterval;
+        let endTime; // Stores the exact end time
+        let userLink = null; // Store the link, initially null
+
+        function startTimer() {
+            const timeDelay = document.getElementById("timeDelay").value * 60000; // Convert minutes to milliseconds
+
+            if (!timeDelay || timeDelay <= 0) {
+                alert("Please enter a valid time.");
+                return;
+            }
+
+            endTime = Date.now() + timeDelay; // Calculate the exact end time
+            document.getElementById("countdown").style.display = "block";
+
+            updateCountdown(); // Start the countdown
+            countdownInterval = setInterval(updateCountdown, 1000);
+        }
+
+        function updateCountdown() {
+            const remainingTime = endTime - Date.now();
+            if (remainingTime <= 0) {
+                clearInterval(countdownInterval);
+                if (userLink) {
+                    window.open(userLink, '_blank');
+                    userLink = null; // Reset link after opening
+                }
+                return;
+            }
+
+            const minutes = Math.floor(remainingTime / 60000);
+            const seconds = Math.floor((remainingTime % 60000) / 1000);
+            document.getElementById("countdown").textContent = `Timer: ${minutes}m ${seconds}s`;
+
+            // Countdown color change
+            const totalDuration = parseInt(document.getElementById("timeDelay").value) * 60000;
+            const red = Math.floor((255 * remainingTime) / totalDuration);
+            const green = Math.floor((255 * (totalDuration - remainingTime)) / totalDuration);
+            document.getElementById("countdown").style.color = `rgb(${red}, ${green}, 0)`;
+        }
+
+        function setLink() {
+            const input = document.getElementById("searchInput").value;
+            
+            // Validate URL
+            try {
+                new URL(input);
+            } catch (_) {
+                return; // Ignore invalid URLs
+            }
+
+            userLink = input; // Store the link
+        }
+
+        // If the page is minimized and re-opened, ensure the timer updates correctly
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) {
+                updateCountdown();
+            }
+        });
+
+        function changeColor() {
+            let red = Math.floor(Math.random() * 256);
+            let green = Math.floor(Math.random() * 256);
+            let blue = Math.floor(Math.random() * 256);
+            document.getElementById('colorText').style.color = `rgb(${red}, ${green}, ${blue})`;
+        }
+
+        setInterval(changeColor, 1000);
+    </script>
+
+</body>
+</html>
